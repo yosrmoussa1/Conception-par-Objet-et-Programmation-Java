@@ -1,10 +1,13 @@
+package main;
+import entities.Animal;
+import entities.Zoo;
 public class ZooManagment {
 
 
         public static void main(String args[]) {
 
-            Zoo myZoo = new Zoo("belvedere","tunis",5);
-            Animal lion = new Animal("lions", "simba",10,true);
+            Zoo myZoo = new Zoo("myzoo","tunis",6);
+            Animal lion = new Animal("lions", "simba",8,true);
             Animal lion1 = new Animal("lions", "simba1",10,true);
             Animal girafe = new Animal("girafe", "giraffides",8,true);
             Animal lion2 = new Animal("lions", "felins",10,true);

@@ -1,26 +1,52 @@
+package entities;
+
 public class Zoo {
+    private  static final int MAX_CAGES = 25;
+    private Animal[] animals;
+    private String name;
+    private String city;
+    private int nbrCage;
+    private int animalCount=0;
 
-    static final int MAX_CAGES = 25;
-    Animal [] animals;
-    String name;
-    String city;
-    int nbrCage;
-    int animalCount=0;
 
-    Zoo(String name,String city,int nbrCage){
-        if(nbrCage>MAX_CAGES){
-            this.nbrCage=MAX_CAGES;}
+    public Zoo(String name,String city,int nbrCage){
+        SetNbrCage(nbrCage);
+        this.animals=new Animal[this.nbrCage];
+        SetName(name);
+        this.city=city;
+    }
+
+    public void SetName(String name){
+        if(name.trim().isEmpty()){
+            throw new IllegalArgumentException("Le nom du zoo ne peut pas être vide");
+        }
+        this.name=name;
+    }
+
+    public void SetCity(String city){
+        this.city = city;
+    }
+    public void SetNbrCage(int nbrCage){
+        if(nbrCage<0 || nbrCage>MAX_CAGES) {
+            this.nbrCage = MAX_CAGES;
+        }
         else {
             this.nbrCage=nbrCage;
         }
-
-        this.animals=new Animal[this.nbrCage];
-        this.name=name;
-        this.city=city;
-
-
     }
-    void displayZoo(){
+    public String GetName() {
+        return name;
+    }
+    public String GetCity() {
+        return city;
+    }
+    public int GetNbrCage(){
+        return nbrCage;
+    }
+
+
+
+    public void displayZoo(){
         System.out.println("Le nom du Zoo : "+name);
         System.out.println("City: "+city);
         System.out.println("NbrCage: "+nbrCage);
@@ -30,9 +56,9 @@ public class Zoo {
     public String toString() {
         return "Zoo : nom='" + name + "', ville='" + city + "', cages=" + nbrCage + ".";
     }
-    //instruction 10
-    boolean addAnimal(Animal animal){
-        if(searchAnimal(animal)==-1){
+
+    public boolean addAnimal(Animal animal){
+        if(!isZooFull()){
             if(animalCount <nbrCage) {
                 animals[animalCount] = animal;
                 animalCount++;
@@ -50,8 +76,8 @@ public class Zoo {
         }}
 
 
-    //Instruction 11
-    void afficheAnimaux(){
+
+    public void afficheAnimaux(){
         for(int i=0;i<animalCount;i++){
 
             System.out.println(animals[i]);
@@ -59,17 +85,17 @@ public class Zoo {
         }
     }
 
-    int searchAnimal(Animal animal){
+    public int searchAnimal(Animal animal){
         for(int i=0;i<animalCount;i++){
-            if(animals[i].name.equals(animal.name)){
+            if(animals[i].getName().equals(animal.getName())){
                 return i;
             }
         }
         return -1;
     }
 
-    //Instruction13
-    boolean removeAnimal(Animal animal){
+
+    public boolean removeAnimal(Animal animal){
         if(searchAnimal(animal)!=-1){
             for(int i=searchAnimal(animal);i<animalCount-1;i++){
                 animals[i]=animals[i+1];
@@ -85,8 +111,8 @@ public class Zoo {
         }
     }
 
-    //Instruction 15
-    boolean isZooFull(){
+
+    public boolean isZooFull(){
         if (animalCount==nbrCage) {
             System.out.println("Le zoo est plein");
             return true;
@@ -98,7 +124,7 @@ public class Zoo {
     }
 
 
-    static Zoo compareZoo(Zoo z1, Zoo z2){
+    public static Zoo compareZoo(Zoo z1, Zoo z2){
         if (z1.animalCount>z2.animalCount){
             return z1;
         }
@@ -111,5 +137,3 @@ public class Zoo {
 
 
 }
-
-
